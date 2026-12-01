@@ -3284,13 +3284,13 @@ try{
       vec2 uv=vec2(dot(x,n),dot(y,n))*.495+.5;gl_FragColor=vec4(mix(texture2D(a,uv).rgb,texture2D(b,uv).rgb,t),1.);}`});
   SETS.forEach(S=>tex(S.c));
   par=new THREE.Group(); tilt=new THREE.Group(); spin=new THREE.Group(); par.add(tilt); tilt.add(spin); scene.add(par);
-  tilt.rotation.set(.32,0,-.42);
+  tilt.rotation.set(.28,0,-.32);
   const L=new GLTFLoader();
   const use=g=>{let m; g.scene.traverse(o=>{if(o.isMesh&&!m)m=o}); if(!m) throw new Error('geen mesh');
     const geo=m.geometry.clone(); geo.computeBoundingBox(); const c=new THREE.Vector3(); geo.boundingBox.getCenter(c); geo.translate(-c.x,-c.y,-c.z);
     if(!geo.attributes.normal) geo.computeVertexNormals();
-    const s=new THREE.Vector3(); geo.boundingBox.getSize(s); const k=2.35/Math.max(s.x,s.y,s.z);
-    const mesh=new THREE.Mesh(geo,mat); mesh.scale.setScalar(k); mesh.rotation.y=-Math.PI/2; spin.add(mesh);
+    const s=new THREE.Vector3(); geo.boundingBox.getSize(s); const k=2.15/Math.max(s.x,s.y,s.z);
+    const mesh=new THREE.Mesh(geo,mat); mesh.scale.setScalar(k); mesh.rotation.x=Math.PI/2; spin.add(mesh);
     ok3d=true; size(); requestAnimationFrame(()=>cv.classList.add('on'))};
   L.loadAsync('assets/liberpee-hi.gltf.json').then(use)
    .catch(e=>{console.warn('hi-model faalt, terug naar standaardmodel',e);return L.loadAsync('assets/liberpee.gltf.json').then(use)})
@@ -3311,7 +3311,7 @@ stage.addEventListener('click',e=>{
   const R=Math.hypot(Math.max(x,b.width-x),Math.max(y,b.height-y));
   flood.classList.remove('go'); flood.style.background=S.bg; flood.style.clipPath=`circle(0px at ${x}px ${y}px)`;
   void flood.offsetWidth; busy=true; flood.classList.add('go'); flood.style.clipPath=`circle(${R}px at ${x}px ${y}px)`;
-  if(mat){const u=mat.uniforms;u.a.value=colT<1?(colT>.5?u.b.value:u.a.value):u.b.value;u.b.value=tex(S.c);u.t.value=0;colT=0} spinBoost=.22; nameEl.textContent=S.n;
+  if(mat){const u=mat.uniforms;u.a.value=colT<1?(colT>.5?u.b.value:u.a.value):u.b.value;u.b.value=tex(S.c);u.t.value=0;colT=0} nameEl.textContent=S.n;
   if(fb.classList.contains('on')) fb.src=`assets/img/${S.c}_h.webp`;
   dot.classList.add('press'); setTimeout(()=>dot.classList.remove('press'),180);
   setTimeout(()=>{stage.style.setProperty('--c0',S.bg); flood.classList.remove('go'); flood.style.clipPath='circle(0px at 50% 50%)'; busy=false},reduce?0:1000);
@@ -3325,7 +3325,7 @@ function frame(now){
   icon.style.transform=`translate(${-mx*26}px,${-my*18}px) rotate(${mx*-1.5}deg)`;
   fb.style.translate=`${mx*22}px ${my*16}px`;
   if(ok3d){
-    rot+=dt*(reduce?0:.55)+spinBoost; spinBoost*=.9; spin.rotation.y=rot;
+    rot+=dt*(reduce?0:.6); spin.rotation.y=rot;
     par.rotation.y=mx*.35; par.rotation.x=my*.22; par.position.x=mx*.18; par.position.y=-my*.12+Math.sin(now/1100)*.05;
     if(colT<1){colT=Math.min(1,colT+dt/.8); mat.uniforms.t.value=ease(colT)}
     r.render(scene,cam);
