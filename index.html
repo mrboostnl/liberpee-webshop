@@ -101,7 +101,7 @@ header.site.hide{transform:translateY(-100%)}
 /* HERO */
 .hero{position:relative;height:calc(100svh - 76px - 39px);min-height:640px;margin:0 12px;border-radius:var(--r);overflow:hidden;background:#F3B757}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(185,170,242,0) 40%,rgba(185,170,242,.55) 100%)}
+.hero::after{content:none}
 .hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,4vw,64px) clamp(28px,4.4vw,64px)}
 .hero h1{color:#fff;max-width:8.4ch}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:28px;flex-wrap:wrap}
@@ -684,15 +684,15 @@ footer li a:hover{opacity:1;color:var(--pink-soft)}
 
 
 /* WAVY MARQUEE (Osmo) */
-.wavy-section{overflow:clip;padding:clamp(70px,8vw,120px) 0 clamp(40px,5vw,80px)}
+.wavy-section{overflow:clip;padding:clamp(70px,8vw,120px) 0 clamp(60px,7vw,110px);background:#fff}
 .wavy-lbl{text-align:center;font-weight:600;font-size:16px;color:var(--ink-70);margin-bottom:clamp(48px,5vw,72px)}
 .wavy-marquee{width:100%;position:relative;cursor:grab}
 .wavy-marquee__collection{width:100%;height:100%;position:relative}
 .wavy-marquee__list{touch-action:pan-y;gap:clamp(.75em,1.125vw,2.25em);align-items:center;width:max-content;height:100%;display:flex;position:relative}
 .wavy-marquee__item{flex:none;position:relative}
-.logo-card{aspect-ratio:1;-webkit-user-select:none;user-select:none;background-color:var(--paper);border-radius:50em;justify-content:center;align-items:center;width:clamp(7.5em,10vw,20em);display:flex;position:relative;box-shadow:inset 0 0 0 1px var(--ink-08)}
+.logo-card{aspect-ratio:1;-webkit-user-select:none;user-select:none;background-color:var(--bg);border-radius:50em;justify-content:center;align-items:center;width:clamp(7.5em,10vw,20em);display:flex;position:relative;box-shadow:inset 0 0 0 1px var(--ink-08)}
 .logo-card__box{justify-content:center;align-items:center;width:65%;height:30%;display:flex;position:absolute}
-.logo-card__box-img{width:100%;height:100%;max-height:100%;object-fit:contain;opacity:.85;pointer-events:none}
+.logo-card__box-img{width:100%;height:100%;max-height:100%;object-fit:contain;opacity:1;pointer-events:none}
 
 
 /* MULTILEVEL NAV (Osmo, Liberpee-stijl) */
@@ -1093,7 +1093,7 @@ html,body{max-width:100%;overflow-x:clip}
   .colorfilter .lbl{display:none}
   .stage-name{left:20px;bottom:16px}
   .tile img{width:88%;right:-10%;bottom:-18%}
-  .hero::after{background:linear-gradient(180deg,rgba(185,170,242,0) 25%,rgba(200,188,246,.85) 78%)}
+  .hero::after{content:none}
   .swatches{gap:6px}
 }
 @media (max-width:560px){
@@ -1396,126 +1396,126 @@ h1,h2,h3,h4,h5,h6,b,strong,blockquote,.btn,.scrolly-t,.h-hero,.h1,.h2,.h3,.chip,
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/anwb.png" loading="lazy" draggable="false" alt="anwb" class="logo-card__box-img">
+              <img src="assets/logos/anwb.png?v=2" loading="lazy" draggable="false" alt="anwb" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/wandel-nl.png" loading="lazy" draggable="false" alt="wandel nl" class="logo-card__box-img">
+              <img src="assets/logos/wandel-nl.png?v=2" loading="lazy" draggable="false" alt="wandel nl" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/da.png" loading="lazy" draggable="false" alt="da" class="logo-card__box-img">
+              <img src="assets/logos/da.png?v=2" loading="lazy" draggable="false" alt="da" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/scoutshop.png" loading="lazy" draggable="false" alt="scoutshop" class="logo-card__box-img">
+              <img src="assets/logos/scoutshop.png?v=2" loading="lazy" draggable="false" alt="scoutshop" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/kathmandu-outdoor-travel.png" loading="lazy" draggable="false" alt="kathmandu outdoor travel" class="logo-card__box-img">
+              <img src="assets/logos/kathmandu-outdoor-travel.png?v=2" loading="lazy" draggable="false" alt="kathmandu outdoor travel" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/de-natuurdrogist.png" loading="lazy" draggable="false" alt="de natuurdrogist" class="logo-card__box-img">
+              <img src="assets/logos/de-natuurdrogist.png?v=2" loading="lazy" draggable="false" alt="de natuurdrogist" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/antilope-outdoor.png" loading="lazy" draggable="false" alt="antilope outdoor" class="logo-card__box-img">
+              <img src="assets/logos/antilope-outdoor.png?v=2" loading="lazy" draggable="false" alt="antilope outdoor" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/wandelsport-vlaanderen.png" loading="lazy" draggable="false" alt="wandelsport vlaanderen" class="logo-card__box-img">
+              <img src="assets/logos/wandelsport-vlaanderen.png?v=2" loading="lazy" draggable="false" alt="wandelsport vlaanderen" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/geluksvogels.png" loading="lazy" draggable="false" alt="geluksvogels" class="logo-card__box-img">
+              <img src="assets/logos/geluksvogels.png?v=2" loading="lazy" draggable="false" alt="geluksvogels" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/lm-zorgshop.png" loading="lazy" draggable="false" alt="lm zorgshop" class="logo-card__box-img">
+              <img src="assets/logos/lm-zorgshop.png?v=2" loading="lazy" draggable="false" alt="lm zorgshop" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/basbuitensport.png" loading="lazy" draggable="false" alt="basbuitensport" class="logo-card__box-img">
+              <img src="assets/logos/basbuitensport.png?v=2" loading="lazy" draggable="false" alt="basbuitensport" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/gw-gezondheidswinkel.png" loading="lazy" draggable="false" alt="gw gezondheidswinkel" class="logo-card__box-img">
+              <img src="assets/logos/gw-gezondheidswinkel.png?v=2" loading="lazy" draggable="false" alt="gw gezondheidswinkel" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/vits-en-mins.png" loading="lazy" draggable="false" alt="vits en mins" class="logo-card__box-img">
+              <img src="assets/logos/vits-en-mins.png?v=2" loading="lazy" draggable="false" alt="vits en mins" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/wandelsportwereld.png" loading="lazy" draggable="false" alt="wandelsportwereld" class="logo-card__box-img">
+              <img src="assets/logos/wandelsportwereld.png?v=2" loading="lazy" draggable="false" alt="wandelsportwereld" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/outdoor-gouda.png" loading="lazy" draggable="false" alt="outdoor gouda" class="logo-card__box-img">
+              <img src="assets/logos/outdoor-gouda.png?v=2" loading="lazy" draggable="false" alt="outdoor gouda" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/de-kroon-gezondheidswinkel.png" loading="lazy" draggable="false" alt="de kroon gezondheidswinkel" class="logo-card__box-img">
+              <img src="assets/logos/de-kroon-gezondheidswinkel.png?v=2" loading="lazy" draggable="false" alt="de kroon gezondheidswinkel" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/hendriks-landgraaf.png" loading="lazy" draggable="false" alt="hendriks landgraaf" class="logo-card__box-img">
+              <img src="assets/logos/hendriks-landgraaf.png?v=2" loading="lazy" draggable="false" alt="hendriks landgraaf" class="logo-card__box-img">
             </div>
           </div>
         </div>
         <div data-wavy-marquee-item="" class="wavy-marquee__item">
           <div draggable="false" class="logo-card">
             <div data-logo-wall-target="" class="logo-card__box">
-              <img src="assets/logos/apotheek-marechal.png" loading="lazy" draggable="false" alt="apotheek marechal" class="logo-card__box-img">
+              <img src="assets/logos/apotheek-marechal.png?v=2" loading="lazy" draggable="false" alt="apotheek marechal" class="logo-card__box-img">
             </div>
           </div>
         </div>
@@ -2135,7 +2135,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
 /* ---------- LOGO WALL ---------- */
 (function(){
   const L=['anwb','wandel-nl','da','scoutshop','kathmandu-outdoor-travel','de-natuurdrogist','antilope-outdoor','wandelsport-vlaanderen','geluksvogels','lm-zorgshop','basbuitensport','gw-gezondheidswinkel','vits-en-mins','wandelsportwereld','outdoor-gouda','de-kroon-gezondheidswinkel','hendriks-landgraaf','apotheek-marechal'];
-  const src=n=>`assets/logos/${n}.png`, alt=n=>n.replace(/-/g,' ');
+  const src=n=>`assets/logos/${n}.png?v=2`, alt=n=>n.replace(/-/g,' ');
   const box=document.querySelector('.js-logo-slots'); if(!box) return;
   const shown=[0,1,2,3,4]; let next=5, k=0;
   box.innerHTML=shown.map(i=>`<div class="lslot"><img class="on" src="${src(L[i])}" alt="${alt(L[i])}"><img src="" alt=""></div>`).join('');
