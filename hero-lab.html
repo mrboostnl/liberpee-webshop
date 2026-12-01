@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liberpee | Hero-concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDF8E8;--ink:#591933;--paper:#fff;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.stage{position:fixed;inset:14px;overflow:hidden;background:var(--c0,#2ED8C9);cursor:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.flood{position:absolute;inset:0;background:var(--c1);clip-path:circle(0px at var(--x,50%) var(--y,50%));z-index:0}
+.flood.go{transition:clip-path 1s cubic-bezier(.65,0,.2,1)}
+.icon-wrap{position:absolute;left:50%;top:50%;width:min(52vw,78vh);aspect-ratio:1130/874;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.icon-wrap svg{width:100%;height:100%;color:#fff}
+.icon-inner{width:100%;height:100%;will-change:transform}
+canvas.lp{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:2;pointer-events:none;opacity:0;transition:opacity 1s}
+canvas.lp.on{opacity:1}
+.ui{position:absolute;inset:0;z-index:3;pointer-events:none}
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:28px clamp(20px,4vw,56px)}
+.ig{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;pointer-events:auto}
+.ig svg{width:20px;height:20px}
+.brand{position:absolute;left:50%;top:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;pointer-events:auto}
+.brand .ic{width:46px;height:36px}.brand .wm{width:124px;height:42px;overflow:visible;transform:translateY(-2px)}
+.cta{pointer-events:auto;background:#fff;color:var(--ink);font-weight:600;font-size:15px;padding:14px 22px}
+.bottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:center;padding:0 clamp(20px,4vw,56px) 28px}
+.taste{position:absolute;left:clamp(20px,4vw,56px);bottom:34px;font-weight:600;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.taste span{font-weight:500;min-width:7ch;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
+.nav{pointer-events:auto;display:flex;gap:4px;background:rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px}
+.nav a{font-weight:600;font-size:15px;padding:12px 16px}
+.nav a:hover{background:rgba(255,255,255,.5)}
+.dot{position:absolute;left:0;top:0;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;background:#EEF27A;color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:26px;letter-spacing:-.02em;z-index:4;pointer-events:none;transition:transform .5s var(--ease),opacity .4s;will-change:transform}
+.dot.press{scale:.86}
+.dot.hide{opacity:0}
+.hint{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);font-weight:600;font-size:14px;opacity:.7;display:none}
+@media (hover:none){.stage{cursor:auto}.hint{display:block}}
+@media (max-width:760px){.cta{display:none}.ig{display:none}.brand{left:clamp(20px,4vw,56px);transform:none}.nav{display:none}.taste{bottom:30px}.dot{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:20px}.icon-wrap{width:86vw}}
+@media (prefers-reduced-motion:reduce){.flood.go{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lp-icon" viewBox="29 31 1130 874"><path fill="currentColor" fill-rule="evenodd" d="M419.5,901.4C403.4,898.9 384.5,892.8 373.0,886.4C368.6,884.0 364.6,882.0 364.2,882.0C362.5,882.0 348.3,871.6 343.2,866.7C326.7,850.8 308.4,820.2 291.0,779.9C282.8,761.1 274.4,740.6 268.7,725.5C267.3,721.6 264.4,714.2 262.4,709.0C260.4,703.8 257.4,695.9 255.8,691.5C254.2,687.1 252.0,681.2 251.0,678.5C249.4,674.3 232.4,627.9 226.0,610.5C225.0,607.8 222.7,601.9 221.0,597.5C219.3,593.1 215.9,583.6 213.5,576.5C207.9,560.0 204.3,550.1 194.0,523.0C191.2,515.6 186.5,502.8 183.5,494.5C180.6,486.2 175.9,473.4 173.0,466.0C170.2,458.6 167.0,450.0 166.0,447.0C165.0,444.0 162.8,437.7 161.0,433.0C159.2,428.3 157.1,422.5 156.2,420.0C153.5,411.7 149.1,399.6 143.0,383.0C139.6,373.9 132.9,355.5 128.0,342.0C123.1,328.5 117.7,313.9 116.0,309.5C107.9,288.7 106.0,283.5 95.7,254.0C92.1,243.8 87.5,231.2 85.5,226.0C83.5,220.8 81.2,214.7 80.5,212.5C79.7,210.3 77.5,204.2 75.6,199.0C73.8,193.8 70.1,183.7 67.5,176.5C61.9,160.8 60.2,156.4 55.5,144.0C51.9,134.6 46.1,118.6 37.4,94.0C32.0,78.7 32.0,78.3 36.5,77.4C38.4,77.1 66.2,77.0 98.2,77.3C157.5,77.8 177.7,78.9 191.7,82.4C194.9,83.1 199.4,84.1 201.7,84.4C206.2,85.0 220.9,88.9 229.5,91.7C245.8,96.9 265.0,105.4 284.5,115.9C340.5,146.2 394.0,200.5 439.3,272.9C456.1,299.8 459.6,305.7 469.6,324.5C472.2,329.4 477.2,338.9 480.7,345.5C484.2,352.1 488.7,361.1 490.7,365.5C492.6,369.9 494.6,373.9 495.0,374.5C496.6,376.7 514.0,415.6 518.5,427.0C519.2,428.9 523.3,438.8 527.5,449.0C536.7,471.4 546.5,496.0 551.5,509.5C555.2,519.4 561.5,536.0 571.2,561.5C573.9,568.6 578.1,579.9 580.5,586.5C582.9,593.1 587.4,604.6 590.5,612.0C593.6,619.4 596.8,627.2 597.5,629.3C598.3,631.3 601.2,638.3 604.0,644.8C646.9,744.1 708.1,807.6 753.9,800.1C769.5,797.6 775.4,791.3 791.5,759.6C801.1,740.8 801.0,741.0 820.7,693.5C826.8,678.8 833.1,662.8 836.4,653.5C837.7,649.6 840.9,641.1 843.5,634.5C846.1,627.9 852.2,611.7 857.1,598.5C862.0,585.3 867.4,570.9 869.1,566.5C870.8,562.1 873.1,556.0 874.2,553.0C875.3,550.0 877.1,545.5 878.1,543.0C879.1,540.5 882.4,531.8 885.4,523.5C892.1,505.1 896.8,492.5 903.3,475.5C912.0,452.5 919.1,433.6 920.5,429.5C922.4,423.7 927.0,411.5 933.5,395.0C936.6,387.0 941.1,375.1 943.5,368.5C952.1,344.5 963.9,313.7 968.0,304.0C969.9,299.7 972.0,293.8 976.0,282.0C977.0,279.0 979.2,272.9 981.0,268.5C986.7,253.9 993.1,236.7 999.6,218.5C1003.2,208.6 1007.0,198.6 1008.1,196.2C1010.5,190.8 1010.5,186.8 1008.1,184.6C1006.3,183.0 1005.7,183.0 997.0,185.4C965.6,194.0 933.0,212.4 905.3,237.2C893.0,248.2 864.4,279.2 858.0,288.6C857.2,289.8 853.1,295.2 849.0,300.7C834.0,320.5 814.6,351.2 803.0,373.5C799.0,381.2 793.0,392.4 789.8,398.4C786.6,404.4 778.0,422.6 770.7,438.9C752.6,479.0 750.1,484.9 742.5,504.3C738.9,513.5 735.6,521.8 735.0,522.8C733.6,525.4 720.1,559.8 717.5,567.5C716.1,571.8 706.9,595.4 702.5,606.0C701.1,609.6 699.2,614.3 698.5,616.5C697.8,618.7 695.8,623.9 694.0,628.0C692.3,632.1 690.0,637.9 689.0,641.0C687.2,646.2 685.5,650.4 677.9,668.2C676.2,672.2 674.0,677.6 673.0,680.1C669.5,688.9 663.4,699.5 661.8,699.8C657.3,700.7 631.0,650.0 615.8,611.0C612.5,602.5 608.9,593.4 607.9,590.8C606.8,588.2 606.0,585.2 606.0,584.0C606.0,581.2 613.2,561.6 627.5,525.5C635.4,505.6 642.7,486.8 644.7,481.5C646.3,476.9 652.0,463.4 666.5,429.5C690.2,374.3 718.8,318.6 741.8,283.0C744.8,278.3 749.3,271.4 751.8,267.5C785.4,215.3 827.4,169.4 869.8,138.7C886.4,126.7 915.7,110.1 931.0,104.0C948.1,97.2 952.4,95.6 961.0,93.0C975.7,88.6 985.6,86.2 1001.7,83.3L1016.5,80.6L1085.4,80.3C1123.3,80.1 1154.7,80.3 1155.2,80.8C1156.2,81.8 1154.1,87.9 1143.0,116.5C1141.3,120.9 1137.9,130.1 1135.4,137.0C1132.9,143.9 1129.1,154.0 1127.0,159.5C1119.2,179.6 1114.9,190.9 1107.9,210.5C1103.9,221.5 1099.7,233.2 1098.4,236.5C1097.2,239.8 1093.9,248.6 1091.1,256.0C1088.4,263.4 1083.8,275.6 1081.0,283.0C1078.2,290.4 1074.6,299.9 1073.1,304.0C1071.5,308.1 1069.1,314.4 1067.6,318.0C1064.9,324.4 1059.8,338.1 1051.5,361.5C1047.3,373.3 1040.3,391.8 1033.3,409.5C1031.4,414.4 1029.0,421.0 1028.0,424.0C1027.0,427.0 1025.0,432.6 1023.5,436.5C1022.1,440.4 1019.8,446.4 1018.5,450.0C1017.2,453.6 1013.8,462.6 1011.0,470.0C1004.8,486.1 1000.4,498.0 998.5,503.5C997.8,505.7 995.3,512.5 993.0,518.5C984.3,541.7 981.6,548.7 978.8,556.0C977.2,560.1 973.7,569.6 971.0,577.0C968.3,584.4 964.7,594.1 963.0,598.5C961.3,602.9 959.1,608.8 958.0,611.5C957.0,614.2 954.7,620.1 953.0,624.5C951.3,628.9 947.0,640.4 943.5,650.0C940.1,659.6 935.1,672.9 932.5,679.5C927.0,693.7 919.9,711.9 916.5,721.0C909.0,740.8 903.0,755.0 891.8,780.0C862.5,845.3 844.8,868.5 811.0,886.2C790.0,897.2 771.2,901.5 745.0,901.5C724.8,901.4 717.5,900.3 698.5,894.3C655.4,880.8 608.3,842.5 573.0,792.5C547.7,756.7 528.3,720.9 508.0,673.0C501.2,656.8 499.0,651.3 492.5,634.0C490.5,628.8 488.0,622.2 487.0,619.5C480.5,602.6 473.8,584.9 467.9,568.5C466.1,563.5 461.4,551.2 457.4,541.0C432.5,477.4 435.9,485.4 418.1,445.3C413.6,435.2 410.0,426.8 410.0,426.5C410.0,426.1 405.2,416.3 399.3,404.7C393.4,393.0 386.7,379.5 384.3,374.7C376.6,358.9 353.0,320.3 342.0,305.5C338.4,300.6 332.5,292.5 329.0,287.7C294.2,239.4 241.5,198.7 195.8,185.1C175.3,178.9 174.4,180.7 184.1,207.6C187.5,216.9 191.3,227.4 192.6,231.0C193.8,234.6 196.3,241.1 198.0,245.5C201.3,254.0 202.9,258.4 210.4,279.8C212.9,287.1 216.6,297.0 218.4,301.8C223.9,315.5 226.6,322.8 236.0,349.0C240.9,362.5 246.3,377.1 248.0,381.5C249.7,385.9 252.2,392.4 253.5,396.0C257.6,407.3 266.1,431.3 267.7,436.0C269.1,440.3 280.9,472.0 285.0,482.5C286.1,485.2 289.0,493.1 291.4,500.0C300.6,526.0 305.0,538.2 305.6,539.2C306.4,540.4 315.7,565.5 321.0,580.5C327.9,600.3 334.2,617.4 335.7,621.0C336.5,622.9 341.2,635.5 346.1,649.0C354.0,671.1 360.6,688.3 366.0,701.0C367.1,703.5 371.3,713.6 375.4,723.5C386.0,749.1 396.1,769.6 405.8,784.6C413.0,795.9 419.5,799.3 434.5,799.8C456.2,800.6 475.9,790.5 502.3,764.9C509.6,757.8 516.2,752.1 517.1,752.0C518.0,752.0 520.6,755.4 523.4,760.2C526.1,764.8 530.6,772.1 533.4,776.5C536.3,780.9 541.0,788.2 543.9,792.7C546.8,797.1 554.5,807.9 561.1,816.7C567.6,825.4 573.0,833.2 573.0,834.1C573.0,836.7 557.9,850.9 544.6,860.9C508.7,888.0 475.2,900.8 438.5,901.5C429.7,901.7 421.1,901.6 419.5,901.4ZM592.7,272.3C592.3,271.7 590.9,268.0 589.4,263.9C586.9,257.0 585.3,251.8 581.0,237.0C572.0,205.4 562.4,188.7 548.7,180.7C543.1,177.4 528.4,171.7 513.0,166.8C491.8,160.1 476.6,154.5 476.6,153.5C476.7,152.0 480.2,150.6 498.0,145.0C507.1,142.2 517.3,139.0 520.8,138.0C559.8,125.8 567.2,117.6 582.2,69.5C594.8,29.5 594.7,29.6 598.5,43.0C599.4,46.0 602.1,54.8 604.5,62.5C606.9,70.2 609.8,79.9 611.0,84.0C615.8,100.6 623.5,114.0 632.7,121.6C641.7,128.9 653.8,134.0 689.5,145.7C704.0,150.4 710.5,152.9 710.5,154.0C710.5,154.9 704.9,157.2 692.5,161.3C682.6,164.5 672.2,167.9 669.5,168.9C650.1,176.0 645.8,177.7 640.3,180.7C627.4,187.8 618.4,200.9 611.1,223.0C599.7,258.0 597.0,266.6 597.0,267.6C597.0,269.5 593.4,273.4 592.7,272.3Z"/></symbol><symbol id="lp-word" viewBox="-2 -22 447 152"><g transform="translate(0 0)"><path d="M268.137,162.225a9.336,9.336,0,1,1-9.337-9.337,9.337,9.337,0,0,1,9.337,9.337" transform="translate(-168.898 -137.617)" fill="currentColor"/><path d="M137.094,98.434h-.008a30.7,30.7,0,0,1-11.329-2.065,25.861,25.861,0,0,1-9.645-6.614,16.914,16.914,0,0,1-6.619,5.939A19.076,19.076,0,0,1,100.9,97.6c-.163,0-.328,0-.489-.005a19.62,19.62,0,0,1-7.924-1.71,15.357,15.357,0,0,1-6.256-5.332,22.6,22.6,0,0,1-13.608,7.2,34.771,34.771,0,0,1-4.454.289,33.428,33.428,0,0,1-14.558-3.3A34.688,34.688,0,0,1,41.7,85.325,47.3,47.3,0,0,1,17.075,95.419c-1.1.1-2.1.15-3.047.15A18.854,18.854,0,0,1,6.5,94.163,10.311,10.311,0,0,1,.317,82.031a9.882,9.882,0,0,1,3.734-5.617,10.849,10.849,0,0,1,6.5-2.063,12.445,12.445,0,0,1,1.4.079,23.468,23.468,0,0,1,4.059.951c.961.287,1.954.584,2.989.791a15.64,15.64,0,0,0,3.065.3,19.888,19.888,0,0,0,11.8-4.27c-2.805-6.319-5.09-18.174-6.269-32.523-1.094-13.31-1-26.067.257-33.292a39.781,39.781,0,0,1,7.094-17.154,23.16,23.16,0,0,1,7.776-6.773A21.084,21.084,0,0,1,52.542-20a21,21,0,0,1,3.707.333,18.5,18.5,0,0,1,7.457,3.082A18.326,18.326,0,0,1,69.069-10.6a29.8,29.8,0,0,1,3.15,8.5,42.122,42.122,0,0,1,.858,9.338A61.218,61.218,0,0,1,69.762,25.7c-.908,2.684-2.044,6.9-3.359,11.777l0,.007,0,.008C62.778,50.931,57.819,69.33,52.491,75.029a23.057,23.057,0,0,0,7.249,6.278,18.6,18.6,0,0,0,8.891,2.249,20.447,20.447,0,0,0,3.978-.4c5.046-1.353,8.662-4.755,9.921-9.332l.032-32.245a1.73,1.73,0,0,1,1.8-1.815l11.3.007A1.689,1.689,0,0,1,97.329,41.6l.149,36.384A6.319,6.319,0,0,0,99.8,83.126a3.3,3.3,0,0,0,1.9.592,4.472,4.472,0,0,0,3.721-2.333,17.306,17.306,0,0,0,1.859-8.8l0-60.671a1.681,1.681,0,0,1,1.673-1.859l11.3-.011a1.669,1.669,0,0,1,1.669,1.7l.032,31.748a28.729,28.729,0,0,1,16.634-5.279,28.357,28.357,0,0,1,14.3,3.832,26.964,26.964,0,0,1,10.453,11.1,33.646,33.646,0,0,1,3.6,14.019,32.754,32.754,0,0,1-2.517,13.809,28.206,28.206,0,0,1-17.9,16.245A38.013,38.013,0,0,1,137.094,98.434Zm-.06-45.877a15.187,15.187,0,0,0-5.61,1.063,14.24,14.24,0,0,0-4.848,3.16,15.983,15.983,0,0,0-3.491,5.226,16.983,16.983,0,0,0-.321,12.121,15.809,15.809,0,0,0,3.221,5.385,14.328,14.328,0,0,0,5.021,3.56,14.814,14.814,0,0,0,5.822,1.175,15.164,15.164,0,0,0,6.817-1.619,14.663,14.663,0,0,0,5.467-4.8,16.92,16.92,0,0,0,2.868-11.662,15.979,15.979,0,0,0-5.7-10.374A14.536,14.536,0,0,0,137.035,52.557ZM52.329-5.748a4.889,4.889,0,0,0-1.759.334c-2.381.914-4.367,3-5.9,6.2a29.629,29.629,0,0,0-2.493,9c-.626,5.155-.673,15.237-.12,25.685.615,11.591,1.8,20.87,3.265,25.457a42.028,42.028,0,0,0,5.124-11.069,140.745,140.745,0,0,0,4.027-15.314A182.437,182.437,0,0,0,58.321,6.551a19.733,19.733,0,0,0-1.857-9.666A4.584,4.584,0,0,0,52.329-5.748Z" fill="currentColor"/><path d="M78.938,90.836,68.007,90.83h-.018a1.92,1.92,0,0,1-1.509-.574A2.267,2.267,0,0,1,66,88.707l.017-27.279a18.635,18.635,0,0,1-8.008,1.823,18.254,18.254,0,0,1-17.02-11.785A29.424,29.424,0,0,1,39.4,37.033a45.1,45.1,0,0,1,4.352-14.16l-8.641-1.54-2.137,4.288-.826,2.047a1.547,1.547,0,0,1-1.625,1.48l-11.942,3.01a1.712,1.712,0,0,1-1.316-.579,1.2,1.2,0,0,1-.235-1.038L21.54,18.1a9.62,9.62,0,0,1-3.65-3.369,9.841,9.841,0,0,1-1.482-4.468,9.247,9.247,0,0,1,.958-4.914,9.589,9.589,0,0,1,3.389-3.723A9.735,9.735,0,0,1,26.072,0a10.371,10.371,0,0,1,3.793.75,9.209,9.209,0,0,1,3.508,2.491,10.589,10.589,0,0,1,2.244,4.181l24.943,3.571c1.318,1.287,2.172,4.182,1.253,5.6A54.682,54.682,0,0,0,56.187,27.08C53.578,33.9,53.27,37.724,53.312,40.567a12.4,12.4,0,0,0,1.231,5.547,5.019,5.019,0,0,0,3.848,2.893,5.746,5.746,0,0,0,.756.051,6.109,6.109,0,0,0,5.008-2.948,10.87,10.87,0,0,0,1.829-5.9l.032-31.03A1.775,1.775,0,0,1,67.926,7.3h.069l11.845.3a.725.725,0,0,1,.557.274c.657.786.363,2.955.3,3.381a26.08,26.08,0,0,1,7.832-4.137,27.716,27.716,0,0,1,20.7,1.418,25.463,25.463,0,0,1,5.256,3.447,24.663,24.663,0,0,1,4.322,4.788,33.549,33.549,0,0,1,2.1,34.57,28.082,28.082,0,0,1-10.348,10.89,27.114,27.114,0,0,1-13.841,3.807,27.76,27.76,0,0,1-15.961-5.117l-.014,28.123A1.682,1.682,0,0,1,78.938,90.836ZM96.389,20.111a14.127,14.127,0,0,0-10.117,4.2,16.5,16.5,0,0,0-4.478,9.081,17.7,17.7,0,0,0,1.416,9.979,14.044,14.044,0,0,0,10.9,8.24,15.936,15.936,0,0,0,2.135.146A13.561,13.561,0,0,0,107.2,46.439a17.026,17.026,0,0,0-1.726-22.894A13.4,13.4,0,0,0,96.389,20.111Z" transform="translate(202.642 33.072)" fill="currentColor"/><path d="M28.732,60.218a28.289,28.289,0,0,1-11.066-2.273A26.4,26.4,0,0,1,8.44,51.4,32.651,32.651,0,0,1,.862,36.8a34.561,34.561,0,0,1,.269-16.437,26.093,26.093,0,0,1,3.94-8.472,27.167,27.167,0,0,1,6.4-6.412A29.77,29.77,0,0,1,28.677,0c.694,0,1.4.025,2.087.074A25.54,25.54,0,0,1,47.573,8.029,31.344,31.344,0,0,1,53,15.783a36.454,36.454,0,0,1,3.141,9.283,1.668,1.668,0,0,1-1.178,2.071L16.636,37.451c2.694,5.561,7.041,8.625,12.241,8.625a15.6,15.6,0,0,0,4.5-.7A13.128,13.128,0,0,0,39.5,41.5a11.942,11.942,0,0,0,2.869-6.549,1.7,1.7,0,0,1,1.291-1.263L55.238,30.6a1.964,1.964,0,0,1,.5-.065,1.268,1.268,0,0,1,.739.194,1.676,1.676,0,0,1,.673,1.243A27.762,27.762,0,0,1,49.02,52.03a28.545,28.545,0,0,1-20.108,8.187Zm-.248-47.874a15.215,15.215,0,0,0-6.353,1.407,15.591,15.591,0,0,0-6.1,4.813,13.634,13.634,0,0,0-2.682,7.265l26.828-7.25a14.443,14.443,0,0,0-5.26-4.686A14.06,14.06,0,0,0,28.483,12.344Z" transform="translate(167.178 38.503)" fill="currentColor"/><path d="M28.732,60.218a28.289,28.289,0,0,1-11.066-2.273A26.4,26.4,0,0,1,8.44,51.4,32.651,32.651,0,0,1,.862,36.8a34.561,34.561,0,0,1,.269-16.437,26.093,26.093,0,0,1,3.94-8.472,27.167,27.167,0,0,1,6.4-6.412A29.77,29.77,0,0,1,28.677,0c.694,0,1.4.025,2.087.074A25.54,25.54,0,0,1,47.573,8.029,31.344,31.344,0,0,1,53,15.783a36.454,36.454,0,0,1,3.141,9.283,1.668,1.668,0,0,1-1.178,2.071L16.636,37.451c2.694,5.561,7.041,8.625,12.241,8.625a15.6,15.6,0,0,0,4.5-.7A13.128,13.128,0,0,0,39.5,41.5a11.942,11.942,0,0,0,2.869-6.549,1.7,1.7,0,0,1,1.291-1.263L55.238,30.6a1.964,1.964,0,0,1,.5-.065,1.268,1.268,0,0,1,.739.194,1.676,1.676,0,0,1,.673,1.243A27.762,27.762,0,0,1,49.02,52.03a28.545,28.545,0,0,1-20.108,8.187Zm-.248-47.874a15.215,15.215,0,0,0-6.353,1.407,15.591,15.591,0,0,0-6.1,4.813,13.634,13.634,0,0,0-2.682,7.265l26.828-7.25a14.443,14.443,0,0,0-5.26-4.686A14.06,14.06,0,0,0,28.483,12.344Z" transform="matrix(0.996, -0.087, 0.087, 0.996, 317.569, 41.296)" fill="currentColor"/><path d="M28.732,60.218a28.289,28.289,0,0,1-11.066-2.273A26.4,26.4,0,0,1,8.44,51.4,32.651,32.651,0,0,1,.862,36.8a34.561,34.561,0,0,1,.269-16.437,26.093,26.093,0,0,1,3.94-8.472,27.167,27.167,0,0,1,6.4-6.412A29.77,29.77,0,0,1,28.677,0c.694,0,1.4.025,2.087.074A25.54,25.54,0,0,1,47.573,8.029,31.344,31.344,0,0,1,53,15.783a36.454,36.454,0,0,1,3.141,9.283,1.668,1.668,0,0,1-1.178,2.071L16.636,37.451c2.694,5.561,7.041,8.625,12.241,8.625a15.6,15.6,0,0,0,4.5-.7A13.128,13.128,0,0,0,39.5,41.5a11.942,11.942,0,0,0,2.869-6.549,1.7,1.7,0,0,1,1.291-1.263L55.238,30.6a1.964,1.964,0,0,1,.5-.065,1.268,1.268,0,0,1,.739.194,1.676,1.676,0,0,1,.673,1.243A27.762,27.762,0,0,1,49.02,52.03a28.545,28.545,0,0,1-20.108,8.187Zm-.248-47.874a15.215,15.215,0,0,0-6.353,1.407,15.591,15.591,0,0,0-6.1,4.813,13.634,13.634,0,0,0-2.682,7.265l26.828-7.25a14.443,14.443,0,0,0-5.26-4.686A14.06,14.06,0,0,0,28.483,12.344Z" transform="translate(378.465 38.685)" fill="currentColor"/></g><path d="M6.2-44.842A4.869,4.869,0,0,1,3.7-45.5a4.736,4.736,0,0,1-1.759-1.767,4.937,4.937,0,0,1-.634-2.493,4.971,4.971,0,0,1,.634-2.523A4.668,4.668,0,0,1,3.7-54.03a4.936,4.936,0,0,1,2.5-.645,4.939,4.939,0,0,1,2.516.645,4.771,4.771,0,0,1,1.763,1.748,4.9,4.9,0,0,1,.645,2.523,4.8,4.8,0,0,1-.657,2.493A4.961,4.961,0,0,1,8.707-45.5,4.811,4.811,0,0,1,6.2-44.842Zm0-1.064a3.717,3.717,0,0,0,1.938-.508A3.747,3.747,0,0,0,9.5-47.805a3.9,3.9,0,0,0,.5-1.968A3.822,3.822,0,0,0,9.49-51.75a3.766,3.766,0,0,0-1.358-1.365,3.745,3.745,0,0,0-1.93-.5,3.792,3.792,0,0,0-1.934.5A3.566,3.566,0,0,0,2.923-51.75a3.965,3.965,0,0,0-.488,1.976,4,4,0,0,0,.488,1.968,3.621,3.621,0,0,0,1.346,1.392A3.724,3.724,0,0,0,6.2-45.906Zm-1.873-1.5v-4.75h2.19a1.944,1.944,0,0,1,1.292.392,1.314,1.314,0,0,1,.464,1.059,1.3,1.3,0,0,1-.131.581,1.193,1.193,0,0,1-.392.449.678.678,0,0,1,.4.373,1.786,1.786,0,0,1,.115.7v1.193H6.93v-1.116a.627.627,0,0,0-.127-.428.528.528,0,0,0-.413-.143h-.7v1.687ZM5.692-50.2h.767q.471,0,.471-.448a.407.407,0,0,0-.128-.317.492.492,0,0,0-.344-.116H5.692Z" transform="translate(431.724 93.451)" fill="currentColor"/></symbol></svg>
+<main class="stage js-stage" aria-label="Liberpee, tik om van kleur te wisselen">
+  <div class="flood js-flood"></div>
+  <div class="icon-wrap"><div class="icon-inner js-icon"><svg viewBox="29 31 1130 874" aria-hidden="true"><use href="#lp-icon"/></svg></div></div>
+  <div class="ui">
+    <div class="top">
+      <a class="ig" href="https://www.instagram.com/liberpee_nl/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="brand" href="./" aria-label="Liberpee home"><svg class="ic" viewBox="29 31 1130 874"><use href="#lp-icon"/></svg><svg class="wm" viewBox="-2 -22 447 152"><use href="#lp-word"/></svg></a>
+      <a class="cta js-org" href="./#shop">Shop Liberpee</a>
+    </div>
+    <div class="taste">Kleur: <span class="js-name">Roze</span></div>
+    <p class="hint">Tik om van kleur te wisselen</p>
+    <div class="bottom"><nav class="nav js-org" aria-label="Menu"><a href="./#shop">Shop</a><a href="./#home-stories">Ons verhaal</a><a href="./#home-how">Zo werkt het</a><a href="./#home">Contact</a></nav></div>
+  </div>
+  <div class="dot js-dot" aria-hidden="true">Tik</div>
+</main>
+
+<script>
+/* organische randen, zelfde stijl als de site */
+function rnd(s){const x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)}
+function organicPath(w,h,seed,maxR){
+  const m=Math.min(w,h), r=Math.min(maxR||30,Math.max(6,m*.12))*(.85+rnd(seed)*.35);
+  const ins=Math.min(9,Math.max(1.5,m*.022)), R=k=>rnd(seed+k)*ins;
+  const tl=[R(1),R(2)],tr=[w-R(3),R(4)],br=[w-R(5),h-R(6)],bl=[R(7),h-R(8)];
+  const b=k=>Math.min(ins,1+rnd(seed+k)*ins*.9), f=n=>n.toFixed(1);
+  return `M${f(tl[0]+r)},${f(tl[1])} C${f(w*.35)},${f(Math.max(0,Math.min(tl[1],tr[1])-b(11)))} ${f(w*.65)},${f(Math.max(0,Math.min(tl[1],tr[1])-b(12)*.5))} ${f(tr[0]-r)},${f(tr[1])} Q${f(tr[0])},${f(tr[1])} ${f(tr[0])},${f(tr[1]+r)} C${f(Math.min(w,Math.max(tr[0],br[0])+b(13)))},${f(h*.35)} ${f(Math.min(w,Math.max(tr[0],br[0])+b(14)*.5))},${f(h*.65)} ${f(br[0])},${f(br[1]-r)} Q${f(br[0])},${f(br[1])} ${f(br[0]-r)},${f(br[1])} C${f(w*.65)},${f(Math.min(h,Math.max(br[1],bl[1])+b(15)))} ${f(w*.35)},${f(Math.min(h,Math.max(br[1],bl[1])+b(16)*.5))} ${f(bl[0]+r)},${f(bl[1])} Q${f(bl[0])},${f(bl[1])} ${f(bl[0])},${f(bl[1]-r)} C${f(Math.max(0,Math.min(tl[0],bl[0])-b(17)))},${f(h*.65)} ${f(Math.max(0,Math.min(tl[0],bl[0])-b(18)*.5))},${f(h*.35)} ${f(tl[0])},${f(tl[1]+r)} Q${f(tl[0])},${f(tl[1])} ${f(tl[0]+r)},${f(tl[1])} Z`;
+}
+const orgRO=new ResizeObserver(es=>es.forEach(e=>{const el=e.target,w=el.offsetWidth,h=el.offsetHeight;if(w&&h)el.style.clipPath=`path('${organicPath(w,h,+el.dataset.seed,+el.dataset.r||30)}')`}));
+[[document.querySelector('.js-stage'),3.1,34],...[...document.querySelectorAll('.js-org')].map((e,i)=>[e,7+i*3,12])].forEach(([el,s,r])=>{el.dataset.seed=s;el.dataset.r=r;orgRO.observe(el)});
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* kleurparen: felle achtergrond + productkleur */
+const SETS=[
+  {bg:'#2ED8C9',p:'#F66CC6',n:'Roze'},
+  {bg:'#F7B44A',p:'#B24BDA',n:'Paars'},
+  {bg:'#F58BC9',p:'#22E3D2',n:'Aqua'},
+  {bg:'#56C6F2',p:'#F8C42C',n:'Geel'},
+  {bg:'#B78BF2',p:'#F66CC6',n:'Roze'},
+  {bg:'#8FDC6A',p:'#45C1F1',n:'Blauw'},
+  {bg:'#F2E25B',p:'#B24BDA',n:'Paars'}
+];
+const stage=document.querySelector('.js-stage'), flood=document.querySelector('.js-flood'), dot=document.querySelector('.js-dot'), icon=document.querySelector('.js-icon'), nameEl=document.querySelector('.js-name');
+let idx=0; stage.style.setProperty('--c0',SETS[0].bg);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* three.js */
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2)); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.NeutralToneMapping; r.toneMappingExposure=1.0;
+const cv=r.domElement; cv.className='lp'; stage.appendChild(cv);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(r); scene.environment=pm.fromScene(new RoomEnvironment(),0.02).texture; scene.environmentIntensity=.75;
+const key=new THREE.DirectionalLight(0xffffff,1.7); key.position.set(-2.5,3.5,4); scene.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,1.5); rim.position.set(3.5,1.5,-3); scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffffff,.35); fill.position.set(2,-2,3); scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xffffff,0xffffff,.12));
+const cam=new THREE.PerspectiveCamera(26,1,.1,50); cam.position.set(0,0,5.4);
+const mat=new THREE.MeshPhysicalMaterial({color:SETS[0].p,roughness:.3,metalness:0,clearcoat:1,clearcoatRoughness:.05,specularIntensity:.6,side:THREE.DoubleSide});
+const par=new THREE.Group(), tilt=new THREE.Group(), spin=new THREE.Group(); par.add(tilt); tilt.add(spin); scene.add(par);
+tilt.rotation.set(.32,0,-.42);
+new GLTFLoader().loadAsync('assets/liberpee-hi.gltf.json').then(g=>{
+  let m; g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});
+  const geo=m.geometry; geo.computeBoundingBox(); const c=new THREE.Vector3(); geo.boundingBox.getCenter(c); geo.translate(-c.x,-c.y,-c.z);
+  const s=new THREE.Vector3(); geo.boundingBox.getSize(s); const k=2.35/Math.max(s.x,s.y,s.z); 
+  const mesh=new THREE.Mesh(geo,mat); mesh.scale.setScalar(k); mesh.rotation.y=-Math.PI/2; spin.add(mesh);
+  size(); requestAnimationFrame(()=>cv.classList.add('on'));
+}).catch(e=>console.warn('Model niet geladen',e));
+function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?7.6:5.4;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);
+
+/* muis: parallax + rondje */
+let mx=0,my=0,tx=0,ty=0, dx=innerWidth/2, dy=innerHeight/2, px=dx, py=dy, inside=false;
+stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;tx=(px/b.width-.5)*2;ty=(py/b.height-.5)*2;inside=true;dot.classList.remove('hide')});
+stage.addEventListener('pointerleave',()=>{tx=0;ty=0;inside=false;dot.classList.add('hide')});
+if(matchMedia('(hover:none)').matches) dot.classList.add('hide');
+
+/* klik: kleur stroomt vanuit de klik */
+let colFrom=new THREE.Color(SETS[0].p), colTo=colFrom.clone(), colT=1, spinBoost=0, busy=false;
+stage.addEventListener('click',e=>{
+  if(e.target.closest('a')||busy) return;
+  const b=stage.getBoundingClientRect(), x=e.clientX-b.left, y=e.clientY-b.top;
+  idx=(idx+1)%SETS.length; const S=SETS[idx];
+  const R=Math.hypot(Math.max(x,b.width-x),Math.max(y,b.height-y));
+  flood.classList.remove('go'); flood.style.setProperty('--x',x+'px'); flood.style.setProperty('--y',y+'px'); flood.style.setProperty('--c1',S.bg); flood.style.clipPath=`circle(0px at ${x}px ${y}px)`;
+  void flood.offsetWidth; busy=true;
+  flood.classList.add('go'); flood.style.clipPath=`circle(${R}px at ${x}px ${y}px)`;
+  colFrom=mat.color.clone(); colTo=new THREE.Color(S.p); colT=0; spinBoost=.22; nameEl.textContent=S.n;
+  dot.classList.add('press'); setTimeout(()=>dot.classList.remove('press'),180);
+  setTimeout(()=>{stage.style.setProperty('--c0',S.bg); flood.classList.remove('go'); flood.style.clipPath='circle(0px at 50% 50%)'; busy=false},reduce?0:1000);
+});
+
+/* loop */
+const ease=t=>1-Math.pow(1-t,3); let last=performance.now(), rot=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  mx+=(tx-mx)*.06; my+=(ty-my)*.06;
+  dx+=(px-dx)*.18; dy+=(py-dy)*.18; dot.style.transform=`translate(${dx}px,${dy}px)`;
+  rot+=dt*(reduce?0:.55)+spinBoost; spinBoost*=.9;
+  spin.rotation.y=rot;
+  par.rotation.y=mx*.35; par.rotation.x=my*.22; par.position.x=mx*.18; par.position.y=-my*.12+Math.sin(now/1100)*.05;
+  icon.style.transform=`translate(${-mx*26}px,${-my*18}px) rotate(${mx*-1.5}deg)`;
+  if(colT<1){colT=Math.min(1,colT+dt/.8); mat.color.copy(colFrom).lerp(colTo,ease(colT))}
+  r.render(scene,cam); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
