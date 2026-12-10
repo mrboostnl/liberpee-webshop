@@ -1440,6 +1440,19 @@ html:not([lang="nl"]) .pg-nl-only{display:block}
 :root{interpolate-size:allow-keywords}
 .pdp-info .acc details::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
 .pdp-info .acc details[open]::details-content{block-size:auto}
+/* Verhalen-dropdown: dezelfde story-rondjes */
+.nav-dropdown__content.dd-stories{display:grid;grid-template-columns:repeat(4,max-content);justify-content:start;gap:22px clamp(18px,2.4vw,40px);align-content:center}
+.dd-st{display:flex;flex-direction:column;align-items:center;gap:10px;width:104px;text-align:center}
+.dd-st .vh-st-ring{width:96px;height:96px;background:var(--ink-15)}
+.dd-st:hover .vh-st-ring,.dd-st:focus-visible .vh-st-ring{background:conic-gradient(from 210deg,var(--pink),#F7C95E,var(--lilac),var(--pink));transform:scale(1.06) rotate(-4deg)}
+.dd-st:hover .vh-st-ph img{transform:scale(1.08)}
+.dd-st .vh-st-ph img{transition:transform .6s var(--ease)}
+.dd-st .vh-st-l{font-size:15px;color:var(--ink)}
+.stories-card .nav-dropdown__link-bg{border-radius:inherit}
+@media (max-width:1100px){.nav-dropdown__content.dd-stories{grid-template-columns:repeat(4,max-content);gap:16px 18px}.dd-st{width:84px}.dd-st .vh-st-ring{width:78px;height:78px}}
+.nav-dropdown__content.dd-stories{grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;gap:12px}
+.dd-st{width:100%;max-width:110px}
+@media (max-width:1100px){.nav-dropdown__content.dd-stories{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <style>
 .lab{background:var(--c0,#2ED8C9);cursor:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -1615,7 +1628,7 @@ body.lab-in .cursor{opacity:0!important}
         <li><button data-dropdown-toggle="" class="nav-link" data-nav="verhalen"><span class="nav-link__label">Verhalen</span><svg viewBox="0 0 17 10" fill="none" class="nav-link__dropdown-icon"><path d="M1.5 1.5L8.5 8.5L15.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
           <div class="nav-dropdown"><div class="nav-dropdown__overflow"><div class="nav-dropdown__overflow-inner"><div class="nav-container"><div class="stories-dd">
             <a href="#verhalen" class="nav-dropdown__link stories-card"><div class="nav-dropdown__link-bg"><img class="nav-dropdown__img" src="assets/photo/mountain.webp" alt="" loading="lazy"><div class="nav-dropdown__img-overlay"></div></div><div class="nav-dropdown__link-inner"><span class="nav-dropdown__link-label">Alle verhalen</span><span class="nav-dropdown__link-bubble"><svg class="icon"><use href="#i-arrow"/></svg></span></div></a>
-            <ul class="nav-dropdown__content stories-list"><li class="nav-dropdown__content-li"><a href="#verhalen" class="story-link"><i class="ico" style="--i:url(assets/icons/icon_8.svg)"></i><span>Wandelen</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="story-link"><i class="ico" style="--i:url(assets/icons/icon_10.svg)"></i><span>De bergen in</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="story-link"><i class="ico" style="--i:url(assets/icons/icon_12.svg)"></i><span>Festivals</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="story-link"><i class="ico" style="--i:url(assets/icons/icon_9.svg)"></i><span>Kamperen</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="story-link"><i class="ico" style="--i:url(assets/icons/icon_14.svg)"></i><span>Op reis</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="story-link"><i class="ico" style="--i:url(assets/icons/icon_16.svg)"></i><span>Roadtrips</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="story-link"><i class="ico" style="--i:url(assets/icons/icon_21.svg)"></i><span>Zwanger</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="story-link"><i class="ico" style="--i:url(assets/icons/icon_22.svg)"></i><span>Moeder en dochter</span></a></li></ul>
+            <ul class="nav-dropdown__content dd-stories"><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="wandelen"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/mountain.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Wandelen</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="festivals"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/dance.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Festivals</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="reizen"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/goggles.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Op reis</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="reviews"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/hiw-2.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Reviews</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="weetjes"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/flowers.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Weetjes</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="moeders"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/trio.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Moeders</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="nieuws"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/heads.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Nieuws</span></a></li></ul>
           </div></div></div></div></div></li>
         <li><a href="#over-ons" class="nav-link" data-nav="over-ons"><span class="nav-link__label">Over ons</span></a></li>
       </ul>
@@ -4423,7 +4436,7 @@ const PLASWIJZER = {
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-vh-cat]');
     if (t) {
-      e.preventDefault(); e.stopPropagation(); vhCat = t.dataset.vhCat;
+      e.preventDefault(); e.stopPropagation(); vhCat = t.dataset.vhCat; window._closeNavDropdowns && window._closeNavDropdowns();
       if (!location.hash.startsWith('#verhalen') || location.hash.includes('/')) { location.hash = '#verhalen'; setTimeout(() => { renderList(); scrollToGrid() }, 50) }
       else { renderList(); if (t.classList.contains('vh-tag')) scrollToGrid() }
       return;
