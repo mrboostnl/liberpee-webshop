@@ -18,6 +18,10 @@
 - **Verhalen-foto's**: alleen eigen lifestylefoto's uit `assets/photo`, geen studiofoto's van het product. Bij de migratie per artikel de juiste foto kiezen in Shopify Files.
 - **Storefinder**: kaart met Leaflet en CARTO-tiles. Data is overgenomen uit Agile Store Locator. Later onderbrengen in Shopify metaobjects.
 
+## Zoeken en account
+- **Zoeken** (vergrootglas, ook met de toets /): zoekt nu in de site zelf, dus kleuren en producten, de 29 verhalen en de pagina's. Live: Shopify Predictive Search API voor producten, de verhalen als blogartikelen in Shopify.
+- **Account** (poppetje): volgt de nieuwe Shopify-klantaccounts. Je logt in met je e-mailadres en een eenmalige code van zes cijfers, zonder wachtwoord. Shop Pay-inloggen zit daar standaard bij. De bestellingen en gegevens in de demo zijn voorbeeldinhoud. Live opent dit de Shopify-accountpagina's (Customer Account API).
+
 ## Checkout (Shopify)
 De demo volgt de vaste opbouw van Shopify Checkout, zodat er niets in staat wat straks niet kan:
 snel afrekenen (Shop Pay, PayPal, Apple Pay), contact, bezorging, verzendmethode, betaling, factuuradres en het overzicht. Op mobiel klapt het overzicht bovenaan open, net als bij Shopify.
