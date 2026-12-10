@@ -916,7 +916,7 @@ header.site.nav-lock .nav-dropdown{display:none}
 .bs-card .ctile-p{width:86%}
 
 /* Verhalen-menu met eigen iconen */
-.stories-dd{display:block;padding:clamp(8px,1.5vw,20px) 0}
+.stories-dd{display:block;padding:0}
 .stories-card{height:clamp(220px,18vw,270px)}
 .nav-dropdown__content.stories-list{grid-template-columns:repeat(2,1fr);gap:6px 40px}
 .story-link{display:flex;align-items:center;gap:18px;padding:12px 14px;border-radius:16px;font-family:"Object Sans","Inter Tight",sans-serif;font-size:19px;-webkit-text-stroke:.3px currentColor;transition:background .3s}
@@ -1522,6 +1522,17 @@ footer .foot-legal a:hover,.tp-bar:hover .tp-n,.tp-foot:hover span:nth-child(2){
 .vh-card .vh-tag{position:static;width:fit-content;margin-top:2px;background:var(--ink-08);font-size:13px;padding:6px 12px}
 .vh-card .vh-tag:hover{background:var(--pink)}
 body:has(.ugc-card:hover) .cursor{opacity:0!important}
+/* verhalen-dropdown: één rij, compact, pijlen alleen als het niet past */
+.dd-st-wrap{position:relative;display:flex;align-items:center;gap:12px}
+.nav-dropdown__content.dd-stories{display:flex!important;flex-wrap:nowrap;gap:clamp(18px,2.2vw,34px);overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:6px 4px;justify-content:safe center}
+.nav-dropdown__content.dd-stories::-webkit-scrollbar{display:none}
+.dd-stories .nav-dropdown__content-li{flex:none;scroll-snap-align:start}
+.dd-st{width:auto;min-width:96px}
+.dd-st .vh-st-ring{width:96px;height:96px}
+.dd-st-arr{flex:none;width:44px;height:44px}
+.dd-st-arr[data-ddst="-1"] svg{transform:rotate(180deg)}
+.dd-st-arr[hidden]{display:none}
+@media (max-width:1240px){.nav-dropdown__content.dd-stories{gap:14px}.dd-st{min-width:84px}.dd-st .vh-st-ring{width:84px;height:84px}}
 
 /* ================= CHECKOUT (demo, mobile-first) ================= */
 body[data-page="checkout"] header.site,body[data-page="checkout"] .navigation,body[data-page="checkout"] .announce,body[data-page="checkout"] footer,body[data-page="checkout"] .sticky-buy,
@@ -1818,7 +1829,7 @@ body[data-page="checkout"],body[data-page="bedankt"]{padding-top:0!important}
         </li>
         <li><button data-dropdown-toggle="" class="nav-link" data-nav="verhalen"><span class="nav-link__label">Verhalen</span><svg viewBox="0 0 17 10" fill="none" class="nav-link__dropdown-icon"><path d="M1.5 1.5L8.5 8.5L15.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
           <div class="nav-dropdown"><div class="nav-dropdown__overflow"><div class="nav-dropdown__overflow-inner"><div class="nav-container"><div class="stories-dd">
-            <ul class="nav-dropdown__content dd-stories"><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="wandelen"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/mountain.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Wandelen</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="festivals"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/dance.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Festivals</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="reizen"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/goggles.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Op reis</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="reviews"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/selfie.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Reviews</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="weetjes"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/flowers.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Weetjes</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="moeders"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/trio.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Moeders</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="nieuws"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/heads.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Nieuws</span></a></li></ul>
+            <div class="dd-st-wrap"><button type="button" class="vh-arr dd-st-arr" data-ddst="-1" aria-label="Vorige" hidden><svg><use href="#i-arrow"/></svg></button><ul class="nav-dropdown__content dd-stories"><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="all"><span class="vh-st-ring"><span class="vh-st-ph" style="background:#F5AECF"><img src="assets/img/roze_h.webp" alt="" loading="lazy" class="is-prod"></span></span><span class="vh-st-l">Alles</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="wandelen"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/mountain.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Wandelen</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="festivals"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/dance.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Festivals</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="reizen"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/goggles.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Op reis</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="reviews"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/selfie.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Reviews</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="weetjes"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/flowers.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Weetjes</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="moeders"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/trio.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Moeders</span></a></li><li class="nav-dropdown__content-li"><a href="#verhalen" class="dd-st" data-vh-cat="nieuws"><span class="vh-st-ring"><span class="vh-st-ph"><img src="assets/photo/heads.webp" alt="" loading="lazy"></span></span><span class="vh-st-l">Nieuws</span></a></li></ul><button type="button" class="vh-arr dd-st-arr" data-ddst="1" aria-label="Volgende" hidden><svg><use href="#i-arrow"/></svg></button></div>
           </div></div></div></div></div></li>
         <li><a href="#over-ons" class="nav-link" data-nav="over-ons"><span class="nav-link__label">Over ons</span></a></li>
       </ul>
@@ -3304,6 +3315,10 @@ function route(){
   cur.querySelectorAll('video').forEach(v=>{v.play&&v.play().catch(()=>{})});
   document.dispatchEvent(new CustomEvent('lp:page',{detail:{page,hash:h}}));
 }
+(function(){const ul=document.querySelector('.dd-stories');if(!ul)return;const bs=document.querySelectorAll('.dd-st-arr');
+const upd=()=>{const over=ul.scrollWidth>ul.clientWidth+4;bs[0].hidden=!over||ul.scrollLeft<4;bs[1].hidden=!over||ul.scrollLeft+ul.clientWidth>ul.scrollWidth-4};
+ul.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);new ResizeObserver(upd).observe(ul);
+bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ul.scrollBy({left:+b.dataset.ddst*ul.clientWidth*.7,behavior:'smooth'})}));})();
 document.addEventListener('click',e=>{if(e.target.closest('.m-st'))setTimeout(()=>closeMenu(),0)});
 function closeMenu(){const n=document.querySelector('[data-navigation-status]');if(n&&n.dataset.navigationStatus==='active'){n.setAttribute('data-navigation-status','not-active');lenis&&lenis.start()}const h=location.hash||'#home';document.querySelectorAll('.hamburger-nav__a').forEach(a=>{const on=a.getAttribute('href')===h||(h.startsWith('#product')&&a.getAttribute('href')==='#product-roze');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 
