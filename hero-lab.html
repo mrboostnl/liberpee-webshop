@@ -1542,6 +1542,18 @@ a.nav-link .nav-link__label::after,.qadd::after{height:6px;bottom:-7px;backgroun
 .qadd::after{bottom:-5px}
 .hamburger-nav__a[aria-current]::after{height:6px;bottom:-3px;-webkit-mask:var(--ul-mask) no-repeat 0 0/100% 100%;mask:var(--ul-mask) no-repeat 0 0/100% 100%}
 .strike li::after{height:.22em;top:48%;border-radius:0;-webkit-mask:var(--ul-mask) no-repeat 0 0/100% 100%;mask:var(--ul-mask) no-repeat 0 0/100% 100%}
+/* inhoudsopgave juridische pagina's: weer losse knopjes zonder lijn */
+.prose-toc a{background:var(--ink-08)!important;padding:8px 14px!important;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.prose-toc a:hover{background:var(--pink-soft)!important}
+/* mobiel en touch: alleen een plusje, geen tekst en geen lijn */
+@media (hover:none),(max-width:900px){
+  button.qadd{width:42px;height:42px;padding:0!important;gap:0;justify-content:center;border-radius:50%!important;background:var(--paper)!important;color:var(--ink)!important;top:12px;right:12px}
+  button.qadd span{display:none}
+  button.qadd::after{display:none}
+  button.qadd svg{width:18px;height:18px}
+}
+.grid>*,.bs-grid>*{min-width:0}
+.prod .meta{min-width:0;flex-wrap:wrap;column-gap:8px}
 
 /* ================= CHECKOUT (demo, mobile-first) ================= */
 body[data-page="checkout"] header.site,body[data-page="checkout"] .navigation,body[data-page="checkout"] .announce,body[data-page="checkout"] footer,body[data-page="checkout"] .sticky-buy,
