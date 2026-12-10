@@ -1433,6 +1433,13 @@ html:not([lang="nl"]) .pg-nl-only{display:block}
 .oo-end-card .oo-sign{color:var(--pink-soft)!important;font-weight:600}
 .oo-end-card .link{color:var(--paper)}
 @media (max-width:900px){.oo-top-grid,.oo-row,.oo-mission2-grid,.oo-quote2-card{grid-template-columns:1fr}.oo-row--flip .oo-img{order:0}.oo-img{aspect-ratio:4/3.4}.oo-proof-grid{grid-template-columns:1fr}.oo-trio{grid-template-columns:1fr 1fr}.oo-trio .ph:last-child{display:none}.oo-quote2-prod{min-height:240px}}
+/* info-blok: foto staat vast, tekst klapt eronder uit zonder dat iets verspringt */
+.pdp-info__card{align-items:start}
+.pdp-info__ph{position:sticky;top:96px}
+.pdp-info__body{padding-top:clamp(20px,3.2vw,56px)}
+:root{interpolate-size:allow-keywords}
+.pdp-info .acc details::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+.pdp-info .acc details[open]::details-content{block-size:auto}
 </style>
 <style>
 .lab{background:var(--c0,#2ED8C9);cursor:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -2127,11 +2134,11 @@ body.lab-in .cursor{opacity:0!important}
         <div class="pdp-info__body">
           <h2 class="h2">Goed om te weten.</h2>
           <div class="acc">
-            <details open><summary>Wat zit erin<i></i></summary><div class="body">Eén Liberpee in de kleur van je keuze en een wasbaar opbergzakje. Verpakt in ons kraft doosje, klaar voor je tas.</div></details>
-            <details><summary>Materiaal en design<i></i></summary><div class="body">Stevig, vormvast polyethyleen (HDPE) dat in vorm blijft, ook als je broek of ondergoed ertegenaan zit. Het speciaal ontwikkelde randje sluit goed aan op je lichaam en helpt lekken langs de zijkanten te voorkomen. Na het plassen strijk je jezelf er ook mee af.</div></details>
-            <details><summary>Afmetingen en gewicht<i></i></summary><div class="body">194 × 44 × 45 mm. Liberpee weegt 24 gram, het zakje 5 gram. Voor vrouwen en meisjes vanaf ongeveer 4 jaar.</div></details>
-            <details><summary>Schoonmaken<i></i></summary><div class="body">Na gebruik even uitschudden en terug in het zakje. Thuis spoel je Liberpee af met water. Het opbergzakje is wasbaar.</div></details>
-            <details><summary>Verzending en retour<i></i></summary><div class="body">Bezorging meestal binnen twee tot vijf werkdagen via DPD. Gratis verzending vanaf €50 binnen de Benelux en Duitsland. Om hygiënische redenen nemen we Liberpee niet retour, maar is er iets mis, dan lossen we het samen op. <a class="link" href="#klantenservice">Klantenservice</a></div></details>
+            <details name="pdp-info" open><summary>Wat zit erin<i></i></summary><div class="body">Eén Liberpee in de kleur van je keuze en een wasbaar opbergzakje. Verpakt in ons kraft doosje, klaar voor je tas.</div></details>
+            <details name="pdp-info"><summary>Materiaal en design<i></i></summary><div class="body">Stevig, vormvast polyethyleen (HDPE) dat in vorm blijft, ook als je broek of ondergoed ertegenaan zit. Het speciaal ontwikkelde randje sluit goed aan op je lichaam en helpt lekken langs de zijkanten te voorkomen. Na het plassen strijk je jezelf er ook mee af.</div></details>
+            <details name="pdp-info"><summary>Afmetingen en gewicht<i></i></summary><div class="body">194 × 44 × 45 mm. Liberpee weegt 24 gram, het zakje 5 gram. Voor vrouwen en meisjes vanaf ongeveer 4 jaar.</div></details>
+            <details name="pdp-info"><summary>Schoonmaken<i></i></summary><div class="body">Na gebruik even uitschudden en terug in het zakje. Thuis spoel je Liberpee af met water. Het opbergzakje is wasbaar.</div></details>
+            <details name="pdp-info"><summary>Verzending en retour<i></i></summary><div class="body">Bezorging meestal binnen twee tot vijf werkdagen via DPD. Gratis verzending vanaf €50 binnen de Benelux en Duitsland. Om hygiënische redenen nemen we Liberpee niet retour, maar is er iets mis, dan lossen we het samen op. <a class="link" href="#klantenservice">Klantenservice</a></div></details>
           </div>
         </div>
       </div>
@@ -4026,6 +4033,8 @@ document.addEventListener('lp:lang',()=>{
   pdpPrice();pdpStock(pdpC);
   document.querySelectorAll('.js-grid .meta .p').forEach(p=>{const a=p.closest('article'),q=a&&a.querySelector('.js-quick');if(q)p.textContent=eur(PRICES[q.dataset.id])});
 });
+/* uitklapblokken: maximaal één tegelijk open (fallback voor browsers zonder details[name]) */
+document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.open||!d.name)return;document.querySelectorAll(`details[name="${d.name}"]`).forEach(o=>{if(o!==d)o.open=false})},true);
 /* events */
 document.addEventListener('click',e=>{
   const t=e.target;
