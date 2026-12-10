@@ -8,15 +8,32 @@
 - **Verhalen en verkooppunten**: `window.LP_POSTS` (29 blogartikelen) en `window.LP_STORES` (203 verkooppunten). Beide zijn overgenomen van liberpee.com.
 
 ## Afhankelijk van Shopify of een andere koppeling
-- **Checkout**: de knop "Direct afrekenen" is nog een demo. Nodig: Shopify cart/checkout (Storefront API of theme-cart).
+- **Checkout**: "Direct afrekenen" opent nu de demo-checkout (`#checkout`) en de bedankpagina (`#bedankt`). Live wordt dit de Shopify-checkout. Zie het blok Checkout hieronder.
 - **Valuta en markten**: een taalwissel verandert de prijs bewust niet. De bedragnotatie volgt wel de taal (€19,95 of 19,95 €). Vaste prijzen per markt, bijvoorbeeld £19,95, komen uit Shopify Markets.
 - **Back-in-stock**: de uitverkocht-status werkt al in het ontwerp: knoppen staan uit, er komt een melding en de swatch wordt doorgestreept. Nodig: een app als Klaviyo Back in Stock of Shopify Flow, plus een formulier per variant.
 - **Trustpilot**:
   - Wat er nu staat: score 4,8, 364 reviews, en echte reviews van de productpagina-widget, gelinkt naar het Trustpilot-profiel.
   - Wat er nodig is voor live cijfers: een Trustpilot TrustBox (business unit ID en template IDs) of de Trustpilot Shopify-app.
 - **E-mail plaswijzer**: staat standaard uit (`PLASWIJZER.email.enabled = false`). Bekijken kan via `#plaswijzer-preview`. Nodig: een koppeling met Klaviyo of Shopify Email, en opt-in-tekst voor de privacyverklaring.
-- **Verhalen-foto's**: worden nu vanaf liberpee.com geladen (hotlink). Bij de migratie overzetten naar Shopify Files.
+- **Verhalen-foto's**: alleen eigen lifestylefoto's uit `assets/photo`, geen studiofoto's van het product. Bij de migratie per artikel de juiste foto kiezen in Shopify Files.
 - **Storefinder**: kaart met Leaflet en CARTO-tiles. Data is overgenomen uit Agile Store Locator. Later onderbrengen in Shopify metaobjects.
+
+## Checkout (Shopify)
+De demo volgt de vaste opbouw van Shopify Checkout, zodat er niets in staat wat straks niet kan:
+snel afrekenen (Shop Pay, PayPal, Apple Pay), contact, bezorging, verzendmethode, betaling, factuuradres en het overzicht. Op mobiel klapt het overzicht bovenaan open, net als bij Shopify.
+
+**Wat op elk Shopify-abonnement kan (checkout-editor):** logo, kleuren, lettertype, achtergrond, kleur van het overzichtsblok.
+**Wat alleen met Shopify Plus kan (CheckoutBranding API en checkout-extensies):** hoekafronding van velden en knoppen (vaste waarden: geen, klein, normaal, groot), eigen lettertypes uploaden, extra blokken tussen de stappen.
+**Wat in Shopify Checkout niet kan:** de organische, licht imperfecte vormen, de getekende knop, eigen animaties en een eigen volgorde van de velden. Shopify tekent de checkout zelf.
+
+Gevolg: de demo laat de huisstijl volledig zien. Live komt de checkout zo dicht mogelijk in de buurt met: Inter Tight, de bordeaux en roze kleuren, crème achtergrond, logo, en (op Plus) kleine hoekafronding. De winkelwagen-drawer, de bedankpagina-inhoud en de rest van de site blijven wel volledig in huisstijl.
+
+**Instellen in Shopify:**
+- Verzending (Instellingen > Verzending): DPD via Sendcloud. NL €4,50, BE €5,50 (uit de huidige klantenservice-tekst). DE €6,95 en overige landen €9,95 zijn aannames, graag bevestigen. Gratis vanaf €50 binnen Benelux en Duitsland.
+- DPD Pickup-punten: niet standaard in Shopify, nodig is de Sendcloud- of DPD-app.
+- Betalen (Instellingen > Betalingen): Shopify Payments of Mollie. Volgorde per land: NL iDEAL eerst, BE Bancontact eerst, AT EPS. Giropay en SOFORT bestaan niet meer als losse methode (Sofort valt onder Klarna), die vallen dus weg ten opzichte van liberpee.com.
+- Adresvelden: de demo volgt de Nederlandse Shopify-volgorde (land, naam, straat en huisnummer, toevoeging, postcode, plaats, telefoon). Shopify vult adressen aan tijdens het typen. Een echte postcode-huisnummer-check is alleen mogelijk met Plus of een adres-app.
+- Cadeaubonnen: Shopify-cadeaukaarten. Er is bewust geen kortingscodeveld (geen kortingen, wel iets extra's).
 
 ## Nog laten nakijken
 - **Vertalingen**: alle EN/DE/FR/ES/IT-teksten zijn concept. Laat ze nakijken door native speakers, vooral de productclaims, de klantenservice-teksten en de plaswijzer.
