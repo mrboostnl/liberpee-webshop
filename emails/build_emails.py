@@ -5,7 +5,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 INK, BG, PAPER, PINK, SOFT = '#591933', '#FDF8E8', '#FFFFFF', '#EC7DBA', '#F5AECF'
 F = "font-family:'Inter Tight',Helvetica,Arial,sans-serif"
 
-def shell(pre, body, V, hero, tiles):
+def shell(pre, body, V, hero, tiles, banner=True):
     im = V['img']
     t1, t2 = tiles
     return f'''<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liberpee</title></head>
@@ -13,11 +13,14 @@ def shell(pre, body, V, hero, tiles):
 <div style="display:none;max-height:0;overflow:hidden">{pre}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG}"><tr><td align="center" style="padding:30px 14px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td align="center" style="padding:4px 0 26px"><img src="{V['logo']}" width="160" alt="Liberpee" style="display:block;border:0;width:160px;height:auto"></td></tr>
+<tr><td style="padding:4px 6px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td align="left" valign="middle"><a href="https://liberpee.com"><img src="{V['logo']}" width="140" alt="Liberpee" style="display:block;border:0;width:140px;height:auto"></a></td>
+<td align="right" valign="middle" style="white-space:nowrap"><a href="https://www.instagram.com/liberpee_nl/" style="display:inline-block;margin-left:14px"><img src="{im('icon-instagram.png')}" width="24" height="24" alt="Instagram" style="display:block;border:0"></a><a href="https://www.facebook.com/liberpeenl" style="display:inline-block;margin-left:14px"><img src="{im('icon-facebook.png')}" width="24" height="24" alt="Facebook" style="display:block;border:0"></a></td>
+</tr></table></td></tr>
 <tr><td style="background:{PAPER};border-radius:22px;overflow:hidden">
 <img src="{im(hero)}" width="560" alt="" style="display:block;width:100%;height:auto;border:0;border-radius:22px 22px 0 0">
 <div style="padding:34px 34px 38px;{F};color:{INK}">{body}</div></td></tr>
-<tr><td style="padding:34px 0 0;{F};color:{INK}">
+{REVIEW_BANNER(im) if banner else ''}<tr><td style="padding:34px 0 0;{F};color:{INK}">
 <p style="margin:0 0 14px;font-size:20px;font-weight:700;letter-spacing:-.02em;text-align:center">Waar neem jij hem mee naartoe?</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td width="50%" style="padding-right:6px"><img src="{im(t1)}" width="274" alt="" style="display:block;width:100%;height:auto;border:0;border-radius:18px"></td>
@@ -26,8 +29,19 @@ def shell(pre, body, V, hero, tiles):
 <p style="margin:14px 0 0;font-size:15px;text-align:center">Deel je moment met <a href="https://www.instagram.com/liberpee_nl/" style="color:{INK};font-weight:700">#sharemyfreedom</a></p></td></tr>
 <tr><td align="center" style="padding:30px 10px 8px;{F};font-size:13px;line-height:1.6;color:{INK};opacity:.7">
 Vragen? Antwoord gewoon op deze mail of bel 0413 256 968.<br>Liberpee, Linie 1, 5405 AR Uden<br>
-<a href="https://www.instagram.com/liberpee_nl/" style="color:{INK}">Instagram</a> · <a href="https://liberpee.com" style="color:{INK}">liberpee.com</a></td></tr>
+<a href="https://liberpee.com" style="color:{INK}">liberpee.com</a></td></tr>
 </table></td></tr></table></body></html>'''
+
+def REVIEW_BANNER(im):
+    return (f'<tr><td style="padding:16px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{SOFT};border-radius:22px"><tr>'
+            f'<td valign="middle" style="padding:26px 0 26px 28px;{F};color:{INK}">'
+            f'<img src="{im("trustpilot-sterren.png")}" width="108" height="20" alt="5 sterren op Trustpilot" style="display:block;border:0;margin:0 0 12px">'
+            f'<p style="margin:0 0 6px;font-size:21px;line-height:1.15;font-weight:700;letter-spacing:-.02em">Al 7.158 vrouwen gingen je voor.</p>'
+            f'<p style="margin:0 0 16px;font-size:15px;line-height:1.5">Blij met je Liberpee? Vertel het andere vrouwen. Jouw review helpt iemand die nog twijfelt over de streep.</p>'
+            f'<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:{INK};border-radius:13px 11px 14px 10px">'
+            f'<a href="https://nl.trustpilot.com/evaluate/liberpee.com" style="display:inline-block;padding:12px 20px;{F};font-size:15px;font-weight:700;color:#fff;text-decoration:none">Laat een review achter</a></td></tr></table></td>'
+            f'<td width="150" valign="bottom" align="right" style="padding:10px 8px 0 0"><img src="{im("liberpee-roze.png")}" width="140" alt="" style="display:block;border:0;width:140px;height:auto"></td>'
+            '</tr></table></td></tr>')
 
 def h1(t): return f'<h1 style="margin:0 0 14px;font-size:30px;line-height:1.05;letter-spacing:-.03em;font-weight:700">{t}</h1>'
 def p(t, extra=''): return f'<p style="margin:0 0 18px;font-size:16px;line-height:1.55;{extra}">{t}</p>'
@@ -63,7 +77,7 @@ def review(V):
         + btn('Schrijf je review op Trustpilot', 'https://nl.trustpilot.com/evaluate/liberpee.com')
         + box('<p style="margin:0 0 6px;font-size:15px;font-weight:700">Lukt het nog niet helemaal?</p><p style="margin:0;font-size:15px;line-height:1.5">Antwoord gewoon op deze mail. We helpen je persoonlijk, met tips die echt werken.</p>')
         + p('Ken je iemand die hem ook goed kan gebruiken? Een Liberpee is een cadeau dat echt wordt gebruikt.', 'font-size:15px;opacity:.85')
-        + btn('Geef er een cadeau', 'https://liberpee.com/#shop'), V, 'mail-hero-review.jpg', ('mail-tegel-4.jpg', 'mail-tegel-2.jpg'))
+        + btn('Geef er een cadeau', 'https://liberpee.com/#shop'), V, 'mail-hero-review.jpg', ('mail-tegel-4.jpg', 'mail-tegel-2.jpg'), banner=False)
 
 # ---------- Liquid (Shopify > Instellingen > Meldingen) ----------
 LIQ_ROW = ('{% for line in subtotal_line_items %}<tr><td width="64" style="padding:14px 0;border-bottom:1px solid #EFE6E9">'
