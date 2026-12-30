@@ -55,7 +55,7 @@ Gevolg: de demo laat de huisstijl volledig zien. Live komt de checkout zo dicht 
   - Koppeling: Klaviyo of Shopify Email, met een aparte bron-tag per formulier (pop-up, footer, home, checkout) zodat je ziet welke het beste werkt.
 - **Seizoenshero**: `window.LP_SEASON` (vlak boven de missie-sectie) zet een campagne in de hero: titel, tekst, knop, link en eventueel video. `null` = de vaste hero. In Shopify wordt dit een sectie die de klant zelf vult.
 - **Mails in huisstijl** (map `emails/`, voorbeeld op `/emails/`):
-  - `bestelbevestiging.liquid` en `verzonden.liquid`: plakken in Shopify > Instellingen > Meldingen. Upload `liberpee-logo-bordeaux.png` bij Bestanden.
+  - `bestelbevestiging.liquid` en `verzonden.liquid`: plakken in Shopify > Instellingen > Meldingen. Upload `liberpee-logo-bordeaux.png` en de foto's uit `emails/img/` bij Inhoud > Bestanden (zelfde bestandsnamen), de templates halen ze daar op.
   - `review-verzoek.html`: voor de flow in Klaviyo of Shopify Flow/Email.
   - Wijzigen: pas `emails/build_emails.py` aan en draai `python3 emails/build_emails.py`.
 - **Flows om in te richten** (Klaviyo of Shopify Email):
