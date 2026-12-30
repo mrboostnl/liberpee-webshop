@@ -11,7 +11,7 @@ def shell(pre, body, V, hero, tiles, banner=True):
     return f'''<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liberpee</title></head>
 <body style="margin:0;padding:0;background:{BG}">
 <div style="display:none;max-height:0;overflow:hidden">{pre}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG}"><tr><td align="center" style="padding:30px 14px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG}"><tr><td align="center" style="padding:30px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 <tr><td style="padding:4px 6px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td align="left" valign="middle"><a href="https://liberpee.com"><img src="{V['logo']}" width="140" alt="Liberpee" style="display:block;border:0;width:140px;height:auto"></a></td>
@@ -34,13 +34,13 @@ Vragen? Antwoord gewoon op deze mail of bel 0413 256 968.<br>Liberpee, Linie 1, 
 
 def REVIEW_BANNER(im):
     return (f'<tr><td style="padding:16px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{SOFT};border-radius:22px"><tr>'
-            f'<td valign="middle" style="padding:26px 0 26px 28px;{F};color:{INK}">'
-            f'<img src="{im("trustpilot-sterren.png")}" width="108" height="20" alt="5 sterren op Trustpilot" style="display:block;border:0;margin:0 0 12px">'
+            f'<td valign="middle" style="padding:26px 0 26px 24px;{F};color:{INK}">'
+            f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px"><tr><td valign="middle" style="padding-right:10px"><img src="{im("trustpilot-logo.png")}" width="70" height="17" alt="Trustpilot" style="display:block;border:0"></td><td valign="middle"><img src="{im("trustpilot-sterren.png")}" width="88" height="16" alt="5 sterren" style="display:block;border:0"></td></tr></table>'
             f'<p style="margin:0 0 6px;font-size:21px;line-height:1.15;font-weight:700;letter-spacing:-.02em">Al 7.158 vrouwen gingen je voor.</p>'
             f'<p style="margin:0 0 16px;font-size:15px;line-height:1.5">Blij met je Liberpee? Vertel het andere vrouwen. Jouw review helpt iemand die nog twijfelt over de streep.</p>'
             f'<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:{INK};border-radius:13px 11px 14px 10px">'
-            f'<a href="https://nl.trustpilot.com/evaluate/liberpee.com" style="display:inline-block;padding:12px 20px;{F};font-size:15px;font-weight:700;color:#fff;text-decoration:none">Laat een review achter</a></td></tr></table></td>'
-            f'<td width="150" valign="bottom" align="right" style="padding:10px 8px 0 0"><img src="{im("liberpee-roze.png")}" width="140" alt="" style="display:block;border:0;width:140px;height:auto"></td>'
+            f'<a href="https://nl.trustpilot.com/evaluate/liberpee.com" style="display:inline-block;padding:12px 18px;{F};font-size:15px;font-weight:700;color:#fff;text-decoration:none;white-space:nowrap">Laat een review achter</a></td></tr></table></td>'
+            f'<td width="104" valign="top" align="right" style="padding:22px 18px 0 0"><img src="{im("liberpee-beeldmerk.png")}" width="38" height="27" alt="" style="display:block;border:0;margin:0 0 14px auto"><img src="{im("liberpee-roze.png")}" width="92" alt="" style="display:block;border:0;width:92px;height:auto;margin-left:auto"></td>'
             '</tr></table></td></tr>')
 
 def h1(t): return f'<h1 style="margin:0 0 14px;font-size:30px;line-height:1.05;letter-spacing:-.03em;font-weight:700">{t}</h1>'
